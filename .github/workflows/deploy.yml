@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Run manually from the Actions tab if you make this repo public for GitHub Pages.
-  # On a private repo, deploy directly via Vercel (Add New -> Project -> Import).
+  push:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
