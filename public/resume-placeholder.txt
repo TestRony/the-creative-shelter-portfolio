@@ -1,0 +1,27 @@
+THE CREATIVE SHELTER — EDITABLE RÉSUMÉ PLACEHOLDER
+===================================================
+
+Designer Name: [Replace with your real name]
+Role: Graphic Designer & Brand Storyteller
+Website: The Creative Shelter ("A little shelter for big ideas.")
+
+NOTE:
+Replace this placeholder file by placing your real PDF résumé at:
+  public/resume.pdf
+and updating `designer.resumeUrl` in:
+  src/content/site.ts
+
+---------------------------------------------------
+EXPERIENCE (Editable Placeholder)
+- Independent Practice — Graphic Designer (2024 – Present)
+- Sample Creative Studio — Visual & Packaging Designer (2022 – 2024)
+- Sample Editorial Collective — Junior Graphic Designer (2020 – 2022)
+
+SPECIALISATIONS
+- Brand Identity Systems
+- Packaging & Print Production
+- Editorial & Poster Typography
+- Custom Illustration & Art Direction
+
+TOOLS
+- Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Figma, After Effects

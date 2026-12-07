@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --shelter-orange: #FF7A30;
+  --warm-cream: #FFF5E6;
+  --charcoal: #202020;
+  --soft-black: #141414;
+  --muted-cream: #E8DCCB;
+  --warm-grey: #A5A19B;
+  --pure-white: #FFFFFF;
+}
+
+@theme inline {
+  --color-shelter-orange: #FF7A30;
+  --color-warm-cream: #FFF5E6;
+  --color-charcoal: #202020;
+  --color-soft-black: #141414;
+  --color-muted-cream: #E8DCCB;
+  --color-warm-grey: #A5A19B;
+  --color-pure-white: #FFFFFF;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--warm-cream);
+  color: var(--charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--warm-cream);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--shelter-orange);
+  color: var(--pure-white);
+}
+
+/* Custom cursor active state on desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  html.cat-cursor-active,
+  html.cat-cursor-active body,
+  html.cat-cursor-active a,
+  html.cat-cursor-active button,
+  html.cat-cursor-active [role="button"],
+  html.cat-cursor-active summary,
+  html.cat-cursor-active label {
+    cursor: none !important;
+  }
+
+  html.cat-cursor-active input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+  html.cat-cursor-active textarea,
+  html.cat-cursor-active select,
+  html.cat-cursor-active [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  html.cat-cursor-active select {
+    cursor: pointer !important;
+  }
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.text-outline-charcoal {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--charcoal);
+}
+
+.text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--warm-cream);
+}
+
+.text-outline-orange {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--shelter-orange);
+}
+
+@media (max-width: 768px) {
+  .text-outline-charcoal,
+  .text-outline-cream,
+  .text-outline-orange {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+
+/* Accessible focus styles */
+:focus-visible {
+  outline: 2px solid var(--shelter-orange);
+  outline-offset: 3px;
+}
+
+/* Living Animal Subtle Keyframes (paused offscreen or when tab hidden) */
+@keyframes shelter-breathe {
+  0%, 100% {
+    transform: scaleY(1) translateY(0);
+  }
+  50% {
+    transform: scaleY(1.045) translateY(-1px);
+  }
+}
+
+@keyframes shelter-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.8);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -14px) scale(1.08);
+  }
+}
+
+@keyframes shelter-tail-wag {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes shelter-float-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+  }
+}
+
+.animate-breathe {
+  animation: shelter-breathe 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-zzz-1 {
+  animation: shelter-zzz 2.8s ease-out infinite;
+}
+
+.animate-zzz-2 {
+  animation: shelter-zzz 2.8s ease-out 1.1s infinite;
+}
+
+.animate-tail {
+  animation: shelter-tail-wag 2.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-float-heart {
+  animation: shelter-float-heart 0.95s ease-out forwards;
+}
+
+/* Pause decorative CSS animations when offscreen or tab inactive or reduced motion */
+.animations-paused *,
+.animations-paused,
+html.reduced-motion .animate-breathe,
+html.reduced-motion .animate-zzz-1,
+html.reduced-motion .animate-zzz-2,
+html.reduced-motion .animate-tail {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe,
+  .animate-zzz-1,
+  .animate-zzz-2,
+  .animate-tail,
+  .animate-float-heart {
+    animation: none !important;
+  }
+}
